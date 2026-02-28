@@ -77,7 +77,11 @@ const sensitivitySlider    = document.getElementById('sensitivity-slider');
 const sensitivityDesc      = document.getElementById('sensitivity-desc');
 const modelList            = document.getElementById('model-list');
 const btnImportModel       = document.getElementById('btn-import-model');
+const btnOpenModelsDir     = document.getElementById('btn-open-models-dir');
 const importStatusText     = document.getElementById('import-status-text');
+
+// GitHub
+const btnGitHub            = document.getElementById('btn-github');
 
 // 帮助面板
 const btnHelp              = document.getElementById('btn-help');
@@ -528,10 +532,15 @@ btnSettings.addEventListener('click', openSettings);
 btnCloseSettings.addEventListener('click', closeSettings);
 settingsOverlay.addEventListener('click', closeSettings);
 
+// GitHub
+btnGitHub.addEventListener('click', () => window.api.openExternal('https://github.com/pyzskw/meeting-teleprompter'));
+
 // 帮助面板事件
 btnHelp.addEventListener('click', openHelp);
 btnCloseHelp.addEventListener('click', closeHelp);
 helpOverlay.addEventListener('click', closeHelp);
+
+btnOpenModelsDir.addEventListener('click', () => window.api.openModelsDir());
 
 btnImportModel.addEventListener('click', async () => {
   btnImportModel.disabled = true;

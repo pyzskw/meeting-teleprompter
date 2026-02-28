@@ -2,6 +2,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('api', {
   // 窗口控制
+  openExternal:        (url)  => ipcRenderer.invoke('open-external', url),
   windowAction:        (a)    => ipcRenderer.invoke('window-action', a),
   setAlwaysOnTop:      (v)    => ipcRenderer.invoke('set-always-on-top', v),
   setOpacity:          (v)    => ipcRenderer.invoke('set-opacity', v),
@@ -21,6 +22,7 @@ contextBridge.exposeInMainWorld('api', {
   cancelDownload:      ()     => ipcRenderer.invoke('cancel-download'),
   getModelDir:         ()     => ipcRenderer.invoke('get-model-dir'),
   importLocalModel:    ()     => ipcRenderer.invoke('import-local-model'),
+  openModelsDir:       ()     => ipcRenderer.invoke('open-models-dir'),
 
   // 下载/导入进度事件
   onDownloadProgress: (cb)   => {

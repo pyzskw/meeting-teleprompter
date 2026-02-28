@@ -6,7 +6,7 @@
   "author": "meeting-teleprompter",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/meeting-teleprompter.git"
+    "url": "https://github.com/pyzskw/meeting-teleprompter.git"
   },
   "main": "main.js",
   "scripts": {

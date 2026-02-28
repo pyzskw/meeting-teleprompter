@@ -202,7 +202,8 @@ function downloadFile(url, destPath, onProgress) {
       const req = mod.get(u, { timeout: 120000 }, res => {
         if (dlActive.cancelled) { res.destroy(); return done(new Error('已取消')); }
         if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-          res.resume(); return get(res.headers.location, hops + 1);
+          const next = new URL(res.headers.location, u).href;
+          res.resume(); return get(next, hops + 1);
         }
         if (res.statusCode !== 200) return done(new Error(`HTTP ${res.statusCode}`));
         const total = parseInt(res.headers['content-length'] || '0', 10);
@@ -417,6 +418,11 @@ ipcMain.handle('feed-audio', (_e, samples) => {
   } catch { return null; }
 });
 
+ipcMain.handle('open-external', (_e, url) => {
+  if (typeof url === 'string' && url.startsWith('https://')) {
+    require('electron').shell.openExternal(url);
+  }
+});
 ipcMain.handle('get-screen-protection', () => screenProtectionEnabled);
 ipcMain.handle('set-screen-protection', (_e, v) => setScreenProtection(v));
 ipcMain.handle('set-always-on-top', (_e, v) => { if (mainWindow) mainWindow.setAlwaysOnTop(v); });
@@ -427,6 +433,10 @@ ipcMain.handle('window-action', (_e, a) => {
   if (a === 'close')    mainWindow.close();
 });
 ipcMain.handle('get-model-dir', () => modelDir(getActiveModel()));
+ipcMain.handle('open-models-dir', () => {
+  fs.mkdirSync(MODELS_DIR, { recursive: true });
+  require('electron').shell.openPath(MODELS_DIR);
+});
 
 ipcMain.handle('import-local-model', async () => {
   const result = await dialog.showOpenDialog(mainWindow, {

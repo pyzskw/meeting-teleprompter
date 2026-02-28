@@ -31,7 +31,7 @@
 ### 1. 安装依赖并运行
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/meeting-teleprompter.git
+git clone https://github.com/pyzskw/meeting-teleprompter.git
 cd meeting-teleprompter
 npm install
 npm start
