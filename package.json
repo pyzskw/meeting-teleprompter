@@ -1,0 +1,78 @@
+{
+  "name": "meeting-teleprompter",
+  "version": "1.0.0",
+  "description": "线上会议提词器 - 语音识别自动跟读",
+  "license": "MIT",
+  "author": "meeting-teleprompter",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/meeting-teleprompter.git"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "download-model": "node scripts/download-model.js",
+    "build:icon": "node scripts/build-icon.js",
+    "build": "npm run build:icon && electron-builder --win",
+    "build:dir": "npm run build:icon && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "koffi": "^2.9.0",
+    "sherpa-onnx-node": "^1.11.3"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "sharp": "^0.33.5",
+    "sharp-ico": "^0.1.5"
+  },
+  "build": {
+    "appId": "com.meeting-teleprompter.app",
+    "productName": "提词器",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "src/**/*",
+      "!**/koffi/build/koffi/!(win32_x64)",
+      "!**/koffi/src/**",
+      "!**/koffi/doc/**",
+      "!**/koffi/vendor/**"
+    ],
+    "electronLanguages": ["zh-CN", "en-US"],
+    "afterPack": "./scripts/after-pack.js",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/koffi/build/koffi/win32_x64/**",
+      "node_modules/sherpa-onnx-win-x64/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  }
+}

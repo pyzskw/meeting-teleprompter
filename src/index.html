@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>提词器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 自定义标题栏 -->
+  <div id="titlebar">
+    <div id="titlebar-drag">
+      <span id="app-title">🎙 提词器</span>
+    </div>
+    <div id="titlebar-controls">
+      <label class="pin-label" title="始终置顶">
+        <input type="checkbox" id="always-on-top" checked />
+        <span>置顶</span>
+      </label>
+      <label class="pin-label" id="screen-protect-label" title="防截屏：开启后会议软件看不到此窗口；若你自己也看不见，请关闭">
+        <input type="checkbox" id="screen-protection" checked />
+        <span>防截屏</span>
+      </label>
+      <button id="btn-help" title="帮助使用说明">❓</button>
+      <button id="btn-settings" title="设置">⚙</button>
+      <button id="btn-minimize" title="最小化">─</button>
+      <button id="btn-close" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- 编辑模式 -->
+  <div id="editor-view" class="view active">
+    <div id="editor-header">
+      <h2>粘贴或输入演讲稿</h2>
+      <p class="hint">支持中文、英文。识别时将自动高亮跟踪朗读进度。</p>
+    </div>
+    <textarea
+      id="script-input"
+      placeholder="在此粘贴你的演讲稿内容...&#10;&#10;例：&#10;大家好，今天我来介绍一下我们的新产品。&#10;这款产品具有以下三大特点…"
+      spellcheck="false"
+    ></textarea>
+    <div id="editor-footer">
+      <div id="model-status">
+        <span id="model-status-icon">⏳</span>
+        <span id="model-status-text">检查模型...</span>
+      </div>
+      <div id="editor-actions">
+        <button id="btn-clear" class="btn-secondary">清空</button>
+        <button id="btn-start-teleprompter" class="btn-primary" disabled>
+          开始提词 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 专注模式退出提示 -->
+  <div id="focus-exit-hint">鼠标移到此处 · 点击退出专注模式 (F)</div>
+
+  <!-- 提词模式 -->
+  <div id="teleprompter-view" class="view">
+    <div id="controls-bar">
+      <div class="controls-left">
+        <button id="btn-back" title="返回编辑 (Esc)">← 编辑</button>
+      </div>
+      <div class="controls-center">
+        <button id="btn-toggle-recognition" class="btn-rec" title="开始/暂停识别 (Space)">
+          <span id="rec-icon">▶</span>
+          <span id="rec-label">开始识别</span>
+        </button>
+        <button id="btn-reset-pos" title="重置阅读位置">↺ 重置</button>
+      </div>
+      <div class="controls-right">
+        <div class="control-group" title="字体大小">
+          <button class="btn-icon" id="btn-font-dec">A-</button>
+          <span id="font-size-display">36</span>
+          <button class="btn-icon" id="btn-font-inc">A+</button>
+        </div>
+        <div class="control-group" title="窗口透明度">
+          <span>透明</span>
+          <input type="range" id="opacity-slider" min="20" max="100" value="92" />
+          <span>不透明</span>
+        </div>
+        <button id="btn-focus-mode" class="btn-icon" title="专注模式 (F)">⛶</button>
+      </div>
+    </div>
+
+    <div id="status-bar">
+      <span id="rec-status-dot" class="dot dot-idle"></span>
+      <span id="rec-status-text">待机</span>
+      <span id="last-recognized" class="recognized-text"></span>
+    </div>
+
+    <div id="teleprompter-content">
+      <div id="text-display"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       设置面板（右侧抽屉）
+       ══════════════════════════════════ -->
+  <div id="settings-overlay" class="hidden"></div>
+  <div id="settings-panel" class="hidden">
+    <div class="settings-header">
+      <span>⚙ 设置</span>
+      <button id="btn-close-settings">✕</button>
+    </div>
+    <div class="settings-body">
+
+      <!-- 识别灵敏度 -->
+      <section class="settings-section">
+        <h3>识别灵敏度</h3>
+        <div class="sensitivity-row">
+          <span class="sens-label-left">保守</span>
+          <input type="range" id="sensitivity-slider" min="1" max="5" step="1" value="3" />
+          <span class="sens-label-right">灵敏</span>
+        </div>
+        <div class="sensitivity-ticks">
+          <span>最保守</span><span>保守</span><span>中等</span><span>灵敏</span><span>最灵敏</span>
+        </div>
+        <p id="sensitivity-desc" class="sens-desc"></p>
+      </section>
+
+      <!-- 模型管理 -->
+      <section class="settings-section">
+        <h3>
+          语音识别模型
+          <button id="btn-import-model" class="btn-icon-small" title="从本地导入模型包 (.tar.bz2 / .zip)">📥 导入</button>
+        </h3>
+        <p id="import-status-text" class="import-status"></p>
+        <div id="model-list"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       帮助面板（左侧/中间模态框均可，我们复用 settings-panel 的样式为基础）
+       ══════════════════════════════════ -->
+  <div id="help-overlay" class="hidden"></div>
+  <div id="help-panel" class="hidden">
+    <div class="settings-header">
+      <span>❓ 帮助使用说明</span>
+      <button id="btn-close-help">✕</button>
+    </div>
+    <div class="settings-body help-body">
+      
+      <section class="settings-section">
+        <h3>📌 基础操作</h3>
+        <ul class="help-list">
+          <li><strong>贴入讲稿：</strong>在首页贴入或输入你需要阅读的文本，然后点击“开始提词”。</li>
+          <li><strong>开始跟读：</strong>在提词页面点击“开始识别”或按 <code>空格键</code>。对着麦克风朗读，字幕会高亮你正在读的字并自动向下滚动。</li>
+          <li><strong>重新开始：</strong>读错或重头来过时，可以点击“↺ 重置”将进度归零。</li>
+        </ul>
+      </section>
+
+      <section class="settings-section">
+        <h3>🛡️ 防截屏 (防偷窥)</h3>
+        <ul class="help-list">
+          <li>勾选标题栏的“防截屏”后，在腾讯会议、Zoom、飞书等软件中共享桌面时，<strong>别人无法看到你的提词器窗口</strong>。</li>
+          <li><em>注意：某些特殊显卡或系统环境下，勾选后可能导致你自己也看不见窗口。如果发生这种情况，请取消勾选。</em></li>
+        </ul>
+      </section>
+
+      <section class="settings-section">
+        <h3>⛶ 专注模式</h3>
+        <ul class="help-list">
+          <li>点击右上角 <code>⛶</code> 按钮或按键盘 <code>F</code> 键进入专注模式。</li>
+          <li>边框和控制按钮将被隐藏，只留下文字和底部识别进度条。</li>
+          <li>在此模式下，你可以<strong>拖拽底部状态栏</strong>来移动窗口。</li>
+          <li>按 <code>Esc</code> 键或鼠标悬停在窗口顶部点击提示条即可退出。</li>
+        </ul>
+      </section>
+
+      <section class="settings-section">
+        <h3>⚙️ 模型与灵敏度</h3>
+        <ul class="help-list">
+          <li><strong>灵敏度调整：</strong>如果你觉得字幕跳得太快(经常跳过没读的字)或太慢(读了不跟上)，可以在 <code>⚙ 设置</code> 中调整灵敏度滑块。</li>
+          <li><strong>语音模型：</strong>应用内置多款离线模型（不需要网络也可识别），首次使用请在设置中下载。你也可以从第三方渠道下载模型包并“导入”。</li>
+        </ul>
+      </section>
+
+      <section class="settings-section">
+        <h3>⌨️ 快捷键一览</h3>
+        <div class="shortcut-grid">
+          <div><kbd>Space</kbd></div><div>开始 / 暂停识别</div>
+          <div><kbd>Esc</kbd></div><div>退出专注 / 返回编辑</div>
+          <div><kbd>F</kbd></div><div>切换专注模式</div>
+          <div><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></div><div>微调当前阅读位置</div>
+          <div><kbd>+</kbd> <kbd>-</kbd></div><div>放大 / 缩小字体</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="text-matcher.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
