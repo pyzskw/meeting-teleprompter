@@ -80,8 +80,8 @@ const btnImportModel       = document.getElementById('btn-import-model');
 const btnOpenModelsDir     = document.getElementById('btn-open-models-dir');
 const importStatusText     = document.getElementById('import-status-text');
 
-// GitHub
-const btnGitHub            = document.getElementById('btn-github');
+// 主题切换
+const btnTheme             = document.getElementById('btn-theme');
 
 // 帮助面板
 const btnHelp              = document.getElementById('btn-help');
@@ -532,8 +532,24 @@ btnSettings.addEventListener('click', openSettings);
 btnCloseSettings.addEventListener('click', closeSettings);
 settingsOverlay.addEventListener('click', closeSettings);
 
-// GitHub
-btnGitHub.addEventListener('click', () => window.api.openExternal('https://github.com/pyzskw/meeting-teleprompter'));
+// 主题切换
+let currentTheme = localStorage.getItem('theme') || 'dark';
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.setAttribute('data-theme', theme);
+  btnTheme.textContent = theme === 'dark' ? '🌙' : '☀️';
+  btnTheme.title = theme === 'dark' ? '切换到浅色主题' : '切换到深色主题';
+  localStorage.setItem('theme', theme);
+}
+applyTheme(currentTheme);
+btnTheme.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+
+// GitHub 链接 (帮助页)
+const btnGitHubLink = document.getElementById('btn-github-link');
+btnGitHubLink.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.api.openExternal('https://github.com/pyzskw/meeting-teleprompter');
+});
 
 // 帮助面板事件
 btnHelp.addEventListener('click', openHelp);

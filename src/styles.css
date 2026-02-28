@@ -23,6 +23,46 @@
   --status-h: 28px;
   --font-size: 36px;
   --border-radius: 8px;
+  --overlay-bg: rgba(0,0,0,0.4);
+  --panel-bg: #1a1a26;
+  --modal-bg: #1e1e2a;
+  --scrollbar-thumb: rgba(255,255,255,0.15);
+  --hover-bg: rgba(255,255,255,0.06);
+  --input-bg: rgba(255,255,255,0.03);
+  --input-focus-bg: rgba(255,255,255,0.05);
+  --input-placeholder: rgba(255,255,255,0.2);
+  --status-bg: rgba(0,0,0,0.25);
+  --kbd-bg: rgba(255,255,255,0.08);
+  --kbd-border: rgba(255,255,255,0.15);
+  --kbd-shadow: rgba(0,0,0,0.2);
+}
+
+/* Light 主题 */
+:root[data-theme="light"] {
+  --bg: rgba(245, 245, 248, 0.96);
+  --bg-solid: #f5f5f8;
+  --surface: rgba(255, 255, 255, 0.97);
+  --border: rgba(0,0,0,0.1);
+  --accent: #d4a017;
+  --accent-read: rgba(212, 160, 23, 0.15);
+  --text-read: rgba(0,0,0,0.25);
+  --text-unread: rgba(0,0,0,0.87);
+  --text-current: #b8860b;
+  --text-dim: rgba(0,0,0,0.50);
+  --red: #d32f2f;
+  --green: #388e3c;
+  --overlay-bg: rgba(0,0,0,0.2);
+  --panel-bg: #ffffff;
+  --modal-bg: #ffffff;
+  --scrollbar-thumb: rgba(0,0,0,0.15);
+  --hover-bg: rgba(0,0,0,0.05);
+  --input-bg: rgba(0,0,0,0.03);
+  --input-focus-bg: rgba(0,0,0,0.05);
+  --input-placeholder: rgba(0,0,0,0.3);
+  --status-bg: rgba(0,0,0,0.06);
+  --kbd-bg: rgba(0,0,0,0.06);
+  --kbd-border: rgba(0,0,0,0.15);
+  --kbd-shadow: rgba(0,0,0,0.08);
 }
 
 html, body {
@@ -82,7 +122,7 @@ html, body {
   border-radius: 4px;
   transition: background 0.15s;
 }
-.pin-label:hover { background: rgba(255,255,255,0.06); }
+.pin-label:hover { background: var(--hover-bg); }
 .pin-label input[type=checkbox] { cursor: pointer; accent-color: var(--accent); }
 
 #btn-minimize, #btn-close {
@@ -99,7 +139,7 @@ html, body {
   align-items: center;
   justify-content: center;
 }
-#btn-minimize:hover { background: rgba(255,255,255,0.1); color: #fff; }
+#btn-minimize:hover { background: var(--hover-bg); color: var(--text-unread); }
 #btn-close:hover { background: var(--red); color: #fff; }
 
 /* ===== 视图切换 ===== */
@@ -146,7 +186,7 @@ body {
   flex: 1;
   min-height: 0;
   width: 100%;
-  background: rgba(255,255,255,0.03);
+  background: var(--input-bg);
   border: 1px solid var(--border);
   border-left: none;
   border-right: none;
@@ -161,11 +201,11 @@ body {
 }
 
 #script-input::placeholder {
-  color: rgba(255,255,255,0.2);
+  color: var(--input-placeholder);
 }
 
 #script-input:focus {
-  background: rgba(255,255,255,0.05);
+  background: var(--input-focus-bg);
   border-color: rgba(245,197,24,0.2);
 }
 
@@ -217,10 +257,10 @@ body {
 .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .btn-secondary {
-  background: rgba(255,255,255,0.08);
+  background: var(--hover-bg);
   color: var(--text-dim);
 }
-.btn-secondary:hover { background: rgba(255,255,255,0.13); color: var(--text-unread); }
+.btn-secondary:hover { background: var(--border); color: var(--text-unread); }
 
 /* ===== 提词模式 ===== */
 #teleprompter-view {
@@ -270,7 +310,7 @@ body {
   transition: background 0.15s, color 0.15s;
   white-space: nowrap;
 }
-#btn-back:hover { background: rgba(255,255,255,0.07); color: var(--text-unread); }
+#btn-back:hover { background: var(--hover-bg); color: var(--text-unread); }
 
 .btn-rec {
   display: flex;
@@ -304,7 +344,7 @@ body {
   transition: background 0.15s;
   white-space: nowrap;
 }
-#btn-reset-pos:hover { background: rgba(255,255,255,0.07); color: var(--text-unread); }
+#btn-reset-pos:hover { background: var(--hover-bg); color: var(--text-unread); }
 
 .control-group {
   display: flex;
@@ -330,7 +370,7 @@ body {
   align-items: center;
   justify-content: center;
 }
-.btn-icon:hover { background: rgba(255,255,255,0.1); color: var(--text-unread); }
+.btn-icon:hover { background: var(--hover-bg); color: var(--text-unread); }
 
 #font-size-display {
   min-width: 28px;
@@ -352,7 +392,7 @@ body {
   align-items: center;
   gap: 8px;
   padding: 0 16px;
-  background: rgba(0,0,0,0.25);
+  background: var(--status-bg);
   border-bottom: 1px solid var(--border);
   font-size: 11px;
   flex-shrink: 0;
@@ -365,7 +405,7 @@ body {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.dot-idle { background: rgba(255,255,255,0.25); }
+.dot-idle { background: var(--text-dim); opacity: 0.5; }
 .dot-listening { background: var(--green); box-shadow: 0 0 6px var(--green); animation: pulse 1.2s ease-in-out infinite; }
 .dot-paused { background: var(--accent); }
 .dot-error { background: var(--red); }
@@ -385,8 +425,8 @@ body {
   white-space: nowrap;
   flex: 1;
 }
-.recognized-text::before { content: '「 '; color: rgba(255,255,255,0.2); }
-.recognized-text:not(:empty)::after { content: ' 」'; color: rgba(255,255,255,0.2); }
+.recognized-text::before { content: '「 '; color: var(--text-dim); opacity: 0.5; }
+.recognized-text:not(:empty)::after { content: ' 」'; color: var(--text-dim); opacity: 0.5; }
 
 /* ===== 提词内容区 ===== */
 #teleprompter-content {
@@ -404,7 +444,7 @@ body {
   background: transparent;
 }
 #teleprompter-content::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.15);
+  background: var(--scrollbar-thumb);
   border-radius: 2px;
 }
 
@@ -513,7 +553,7 @@ body.focus-mode #focus-exit-hint:hover {
 .modal.hidden { display: none; }
 
 .modal-box {
-  background: #1e1e2a;
+  background: var(--modal-bg);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 28px 32px;
@@ -539,7 +579,7 @@ body.focus-mode #focus-exit-hint:hover {
 .model-path-hint { margin-top: 4px; }
 .model-path-hint code {
   font-size: 11px;
-  background: rgba(255,255,255,0.06);
+  background: var(--hover-bg);
   padding: 2px 6px;
   border-radius: 4px;
   word-break: break-all;
@@ -577,8 +617,8 @@ body.focus-mode #focus-exit-hint:hover {
   justify-content: flex-end;
 }
 
-/* ===== 设置按钮与帮助按钮 ===== */
-#btn-settings, #btn-help {
+/* ===== 标题栏功能按钮 ===== */
+#btn-settings, #btn-help, #btn-github, #btn-theme {
   width: 26px;
   height: 22px;
   border: none;
@@ -592,14 +632,14 @@ body.focus-mode #focus-exit-hint:hover {
   align-items: center;
   justify-content: center;
 }
-#btn-settings:hover, #btn-help:hover { background: rgba(255,255,255,0.1); color: var(--text-unread); }
+#btn-settings:hover, #btn-help:hover, #btn-github:hover { background: var(--hover-bg); color: var(--text-unread); }
 #btn-settings.active, #btn-help.active { color: var(--accent); background: rgba(245,197,24,0.12); }
 
 /* ===== 设置与帮助面板（右侧/中间抽屉） ===== */
 #settings-overlay, #help-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.4);
+  background: var(--overlay-bg);
   z-index: 800;
   backdrop-filter: blur(2px);
 }
@@ -611,12 +651,12 @@ body.focus-mode #focus-exit-hint:hover {
   right: 0;
   bottom: 0;
   width: 320px;
-  background: #1a1a26;
+  background: var(--panel-bg);
   border-left: 1px solid var(--border);
   z-index: 900;
   display: flex;
   flex-direction: column;
-  box-shadow: -8px 0 32px rgba(0,0,0,0.5);
+  box-shadow: -8px 0 32px rgba(0,0,0,0.3);
   overflow: hidden;
 }
 #help-panel {
@@ -651,7 +691,7 @@ body.focus-mode #focus-exit-hint:hover {
   justify-content: center;
   transition: background 0.15s;
 }
-#btn-close-settings:hover, #btn-close-help:hover { background: rgba(255,255,255,0.1); color: var(--text-unread); }
+#btn-close-settings:hover, #btn-close-help:hover { background: var(--hover-bg); color: var(--text-unread); }
 
 .settings-body {
   flex: 1;
@@ -662,7 +702,7 @@ body.focus-mode #focus-exit-hint:hover {
   gap: 20px;
 }
 .settings-body::-webkit-scrollbar { width: 4px; }
-.settings-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+.settings-body::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
 
 /* ── 帮助面板专属样式 ── */
 .help-body {
@@ -686,7 +726,7 @@ body.focus-mode #focus-exit-hint:hover {
   color: var(--text-unread);
 }
 .help-list code {
-  background: rgba(255,255,255,0.08);
+  background: var(--kbd-bg);
   padding: 2px 4px;
   border-radius: 4px;
   font-family: monospace;
@@ -707,14 +747,14 @@ body.focus-mode #focus-exit-hint:hover {
   align-items: center;
 }
 kbd {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
+  background: var(--kbd-bg);
+  border: 1px solid var(--kbd-border);
   border-radius: 4px;
   padding: 2px 6px;
   font-family: inherit;
   font-size: 11px;
   color: var(--text-unread);
-  box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+  box-shadow: 0 2px 0 var(--kbd-shadow);
 }
 
 .settings-section h3 {
@@ -731,7 +771,7 @@ kbd {
 
 .btn-icon-small {
   border: 1px solid var(--border);
-  background: rgba(255,255,255,0.05);
+  background: var(--hover-bg);
   color: var(--text-unread);
   font-size: 10px;
   padding: 2px 6px;
@@ -739,7 +779,7 @@ kbd {
   cursor: pointer;
   transition: background 0.15s;
 }
-.btn-icon-small:hover { background: rgba(255,255,255,0.1); }
+.btn-icon-small:hover { background: var(--border); }
 
 .import-status {
   font-size: 11px;
@@ -771,7 +811,8 @@ kbd {
   justify-content: space-between;
   margin-top: 4px;
   font-size: 10px;
-  color: rgba(255,255,255,0.2);
+  color: var(--text-dim);
+  opacity: 0.5;
 }
 .sens-desc {
   margin-top: 8px;
@@ -789,7 +830,7 @@ kbd {
 }
 
 .model-card {
-  background: rgba(255,255,255,0.04);
+  background: var(--input-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 12px;
@@ -830,7 +871,8 @@ kbd {
 }
 .model-size {
   font-size: 10px;
-  color: rgba(255,255,255,0.25);
+  color: var(--text-dim);
+  opacity: 0.6;
   margin-bottom: 10px;
 }
 
@@ -841,7 +883,7 @@ kbd {
 .model-progress-bar-bg {
   width: 100%;
   height: 4px;
-  background: rgba(255,255,255,0.08);
+  background: var(--hover-bg);
   border-radius: 2px;
   overflow: hidden;
   margin-bottom: 4px;
@@ -897,3 +939,26 @@ kbd {
   cursor: default;
 }
 .btn-model:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── 帮助页底部 GitHub 链接 ── */
+.help-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 14px !important;
+  margin-top: auto !important;
+}
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+  cursor: pointer;
+}
+.github-link:hover {
+  background: var(--hover-bg);
+  color: var(--text-unread);
+}
