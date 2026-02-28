@@ -23,5 +23,5 @@ Thumbs.db
 *.swp
 *.swo
 
-# Optional: 语音模型体积较大，按需取消注释以提交到仓库
-# models/
+# 语音模型（体积大，应用内下载/导入）
+models/
